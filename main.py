@@ -99,4 +99,6 @@ run_pygame_animation(G, f"optimized{optimized_index}.json", average_wait_time= m
 
 import subprocess, sys
 
-subprocess.Popen([sys.executable, "end_page.py"])
+subprocess.Popen([
+    sys.executable, "end_page.py", str(awu), str(awo)
+])
