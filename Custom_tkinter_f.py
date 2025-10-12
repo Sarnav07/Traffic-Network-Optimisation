@@ -217,7 +217,7 @@ class SettingsWindow(ctk.CTkFrame):
             {"name": "City 2",
              "image": r"pre_compute_data/map2/thumb.png",
              "optimized": "pre_compute_data/map2/optimized3.json",
-             "unoptimized": "pre_compute_data/map2/optimized4.json",
+             "unoptimized": "pre_compute_data/map2/unoptimized4.json",
              "seed": 42,
              "optimized_wait_times":92.450,
              "unoptimized_wait_times":105.059
@@ -225,7 +225,7 @@ class SettingsWindow(ctk.CTkFrame):
             {"name": "City 3",
              "image": r"pre_compute_data/map3/thumb.png",
              "optimized": "pre_compute_data/map3/optimized0.json",
-             "unoptimized": "pre_compute_data/map3/optimized2.json",
+             "unoptimized": "pre_compute_data/map3/unoptimized2.json",
              "optimized_wait_times":87.383,
              "unoptimized_wait_times":98.356,
              "seed":39}
