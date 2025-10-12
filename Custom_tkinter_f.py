@@ -95,13 +95,13 @@ class MainWindow(ctk.CTkFrame):
         # Gradient background using CTkCanvas
         self.bg_canvas = ctk.CTkCanvas(self, width=1000, height=700, highlightthickness=0)
         self.bg_canvas.pack(fill="both", expand=True)
-        self.bg_canvas.create_rectangle(0, 0, 1000, 700, outline="",
+        self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="",
                                         fill="#a8edea")  # base color
-        self.bg_canvas.create_rectangle(0, 350, 1000, 700, outline="",
+        self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="",
                                         fill="#fed6e3")  # bottom gradient
 
         # Foreground card
-        self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=25)
+        self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=5)
         self.fg_frame.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.8, relheight=0.8)
 
         # Title
@@ -189,8 +189,8 @@ class SettingsWindow(ctk.CTkFrame):
         # Background gradient (match MainWindow)
         self.bg_canvas = ctk.CTkCanvas(self, width=1000, height=700, highlightthickness=0)
         self.bg_canvas.pack(fill="both", expand=True)
-        self.bg_canvas.create_rectangle(0, 0, 1000, 700, outline="", fill="#a8edea")
-        self.bg_canvas.create_rectangle(0, 350, 1000, 700, outline="", fill="#fed6e3")
+        self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="", fill="#a8edea")
+        self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="", fill="#fed6e3")
 
         # Foreground card (white, centered)
         self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=25)
@@ -276,3 +276,4 @@ class SettingsWindow(ctk.CTkFrame):
 if __name__ == "__main__":
     app = App()
     app.mainloop()
+
