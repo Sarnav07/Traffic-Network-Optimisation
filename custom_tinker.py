@@ -1,3 +1,4 @@
+
 # -------------------------
 # Traffic Simulator GUI (Full Integrated Version)
 # -------------------------
@@ -92,83 +93,66 @@ class MainWindow(ctk.CTkFrame):
         super().__init__(master)
         self.stop_event = threading.Event()
 
-        # Background image (replace with your own path)
-        try:
-            self.bg_image = ctk.CTkImage(
-                light_image=Image.open(r"C:\Users\Dell\OneDrive\Desktop\Syntax_25\assets\background.png.jpg"),
-                dark_image=Image.open(r"C:\Users\Dell\OneDrive\Desktop\Syntax_25\assets\background.png.jpg"),
-                size=(1000, 700)
-            )
-            self.bg_label = ctk.CTkLabel(self, image=self.bg_image, text="")
-            self.bg_label.place(relx=0.5, rely=0.5, anchor="center")
-        except:
-            self.configure(fg_color="#1e1e1e")
+        # Gradient background using CTkCanvas
+        self.bg_canvas = ctk.CTkCanvas(self, width=1000, height=700, highlightthickness=0)
+        self.bg_canvas.pack(fill="both", expand=True)
+        self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="",
+                                        fill="#a8edea")  # base color
+        self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="",
+                                        fill="#fed6e3")  # bottom gradient
 
-        # Foreground frame
-        self.fg_frame = ctk.CTkFrame(self, fg_color=("#f0f0f0", "#1a1a1a"))
-        self.fg_frame.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.85, relheight=0.85)
+        # Foreground card
+        self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=5)
+        self.fg_frame.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.8, relheight=0.8)
 
         # Title
         self.title_label = ctk.CTkLabel(self.fg_frame,
                                         text="🚦 Traffic Simulator",
-                                        font=("Segoe UI", 32, "bold"))
-        self.title_label.pack(pady=(30, 10))
+                                        font=("Segoe UI", 36, "bold"),
+                                        text_color="#222")
+        self.title_label.pack(pady=(40, 10))
 
-        # Background brightness slider
-        self.color_label = ctk.CTkLabel(self.fg_frame, text="Adjust Background Brightness:",
-                                        font=("Segoe UI", 16))
-        self.color_label.pack(pady=(10, 5))
+        # Subtitle
+        self.subtitle_label = ctk.CTkLabel(self.fg_frame,
+                                           text="Explore, simulate and visualize smart city traffic flow",
+                                           font=("Segoe UI", 16, "italic"),
+                                           text_color="#444")
+        self.subtitle_label.pack(pady=(0, 20))
 
-        self.brightness_slider = ctk.CTkSlider(self.fg_frame, from_=0, to=100,
-                                               number_of_steps=100,
-                                               command=self.update_brightness)
-        self.brightness_slider.set(25)
-        self.brightness_slider.pack(pady=(0, 30), padx=80, fill="x")
-
-        # Button section
+        # Buttons section
         button_frame = ctk.CTkFrame(self.fg_frame, fg_color="transparent")
         button_frame.pack(pady=40)
 
-        # Map customization button
+        # Custom Map Button
         self.map_button = ctk.CTkButton(button_frame,
-                                        text="🗺 Customize Your Own Map",
+                                        text="🗺  Customize Your Own Map",
                                         font=("Segoe UI", 18, "bold"),
-                                        height=120, width=250,
-                                        corner_radius=20,
-                                        fg_color="#3498db",
-                                        hover_color="#5dade2",
+                                        height=80, width=250,
+                                        corner_radius=15,
+                                        fg_color="#27ae60",
+                                        hover_color="#2ecc71",
                                         command=self.launch_main_py)
         self.map_button.grid(row=0, column=0, padx=30)
-        threading.Thread(target=pulse_button,
-                         args=(self.map_button, "#3498db", "#5dade2", self.stop_event),
-                         daemon=True).start()
 
-        # Gallery button
+        # Gallery Button
         self.gallery_button = ctk.CTkButton(button_frame,
-                                            text="🖼 Gallery",
+                                            text="🖼  Open City Gallery",
                                             font=("Segoe UI", 18, "bold"),
-                                            height=120, width=250,
-                                            corner_radius=20,
-                                            fg_color="#1f6aa5",
-                                            hover_color="#2980b9",
+                                            height=80, width=250,
+                                            corner_radius=15,
+                                            fg_color="#2980b9",
+                                            hover_color="#3498db",
                                             command=lambda: master.switch_frame(SettingsWindow))
         self.gallery_button.grid(row=0, column=1, padx=30)
-        threading.Thread(target=pulse_button,
-                         args=(self.gallery_button, "#1f6aa5", "#2980b9", self.stop_event),
-                         daemon=True).start()
 
-        # Exit button
-        ctk.CTkButton(self.fg_frame, text="Exit",
-                      fg_color="red", hover_color="#ff5555",
+        # Exit button (bottom)
+        ctk.CTkButton(self.fg_frame,
+                      text="Exit",
+                      fg_color="#c0392b",
+                      hover_color="#e74c3c",
                       font=("Segoe UI", 14, "bold"),
+                      corner_radius=10,
                       command=master.destroy).pack(side="bottom", pady=25)
-
-    def update_brightness(self, value):
-        brightness = int(float(value))
-        shade = int(255 * (brightness / 100))
-        hex_color = f'#{shade:02x}{shade:02x}{shade:02x}'
-        self.fg_frame.configure(fg_color=hex_color)
-    
     def launch_main_py(self):
     #Launch the external main.py file
         try:
@@ -203,11 +187,24 @@ class SettingsWindow(ctk.CTkFrame):
     def __init__(self, master):
         super().__init__(master)
 
-        ctk.CTkLabel(self, text="🖼 City Map Gallery",
-                     font=("Segoe UI", 24, "bold")).pack(pady=20)
+        # Background gradient (match MainWindow)
+        self.bg_canvas = ctk.CTkCanvas(self, width=1000, height=700, highlightthickness=0)
+        self.bg_canvas.pack(fill="both", expand=True)
+        self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="", fill="#a8edea")
+        self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="", fill="#fed6e3")
 
-        gallery_frame = ctk.CTkFrame(self, fg_color="transparent")
-        gallery_frame.pack(pady=10, padx=20)
+        # Foreground card (white, centered)
+        self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=25)
+        self.fg_frame.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.8, relheight=0.8)
+
+        # Title
+        ctk.CTkLabel(self.fg_frame, text="🖼 City Map Gallery",
+                     font=("Segoe UI", 28, "bold"), text_color="#222").pack(pady=20)
+
+        # Gallery frame (transparent to show fg_frame background)
+        gallery_frame = ctk.CTkFrame(self.fg_frame, fg_color="transparent")
+        gallery_frame.pack(pady=20, padx=20)
+
 
         # Define cities with images and JSON
         cities = [
@@ -217,21 +214,24 @@ class SettingsWindow(ctk.CTkFrame):
              "unoptimized": "pre_compute_data/map1/unoptimized2.json",
              "optimized_wait_times":115.457,
              "unoptimized_wait_times":127.183,
+                "efficiency":9.25,
              "seed":43},
             {"name": "City 2",
              "image": r"pre_compute_data/map2/thumb.png",
              "optimized": "pre_compute_data/map2/optimized3.json",
-             "unoptimized": "pre_compute_data/map2/unoptimized4.json",
+             "unoptimized": "pre_compute_data/map2/optimized4.json",
              "seed": 42,
              "optimized_wait_times":92.450,
-             "unoptimized_wait_times":105.059
+             "unoptimized_wait_times":105.059,
+             "efficiency":12.23
              },
             {"name": "City 3",
              "image": r"pre_compute_data/map3/thumb.png",
              "optimized": "pre_compute_data/map3/optimized0.json",
-             "unoptimized": "pre_compute_data/map3/unoptimized2.json",
+             "unoptimized": "pre_compute_data/map3/optimized2.json",
              "optimized_wait_times":87.383,
              "unoptimized_wait_times":98.356,
+             "efficiency":11.22,
              "seed":39}
         ]
 
@@ -254,11 +254,11 @@ class SettingsWindow(ctk.CTkFrame):
                 img = None
 
             # City name
-            ctk.CTkLabel(city_frame, text=city["name"], font=("Segoe UI", 16, "bold")).pack(pady=5)
+            ctk.CTkLabel(city_frame, text=city["name"], font=("Segoe UI", 18, "bold"),text_color="#222").pack(pady=(5,2))
 
             # Buttons stacked vertically
             ctk.CTkButton(city_frame, text="Optimized",
-                          fg_color="#3498db", hover_color="#5dade2",
+                          fg_color="#27ae60", hover_color="#2ecc71",
                           command=lambda c=city: run_pygame_animation(master.city_graphs[c["name"]], c["optimized"],seed =  c["seed"], average_wait_time= c["optimized_wait_times"] )
                           ).pack(pady=5, ipadx=10, ipady=10)
 
@@ -266,11 +266,17 @@ class SettingsWindow(ctk.CTkFrame):
                           fg_color="#e67e22", hover_color="#f39c12",
                           command=lambda c=city: run_pygame_animation(master.city_graphs[c["name"]], c["unoptimized"],seed =  c["seed"], average_wait_time= c["unoptimized_wait_times"])
                           ).pack(pady=5, ipadx=10, ipady=10)
+            ctk.CTkLabel(city_frame, 
+                         text=f"Efficiency: {city['efficiency']}%",
+                         font=("Segoe UI", 14, "italic"),text_color="#262027").pack(pady=(5,0))
+            
+            
 
         # Back button
-        ctk.CTkButton(self, text="Back to Home",
-                      font=("Segoe UI", 14),
-                      command=lambda: master.switch_frame(MainWindow)).pack(pady=20)
+        ctk.CTkButton(self, text="⬅ Back to Home",
+                      font=("Segoe UI", 14,"bold"),
+                      fg_color="#2980b9", hover_color="#3498db",
+                      command=lambda: master.switch_frame(MainWindow)).pack(pady=30)
 
 
 # -------------------------
