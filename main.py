@@ -16,7 +16,7 @@ G = load_city_graph("city_map.json")
 N_GENERATIONS = 5
 POP_SIZE = 20
 SIGMA0 = 0.5
-SIM_TIME = 300
+SIM_TIME = 500
 INITIAL_MULT = 1.0
 NUM_SPAWN_LISTS = 10 # <- Here it is!
 
