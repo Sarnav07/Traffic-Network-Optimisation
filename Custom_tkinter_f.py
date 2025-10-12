@@ -1,3 +1,4 @@
+
 # -------------------------
 # Traffic Simulator GUI (Full Integrated Version)
 # -------------------------
@@ -213,21 +214,24 @@ class SettingsWindow(ctk.CTkFrame):
              "unoptimized": "pre_compute_data/map1/unoptimized2.json",
              "optimized_wait_times":115.457,
              "unoptimized_wait_times":127.183,
+                "efficiency":9.25,
              "seed":43},
             {"name": "City 2",
              "image": r"pre_compute_data/map2/thumb.png",
              "optimized": "pre_compute_data/map2/optimized3.json",
-             "unoptimized": "pre_compute_data/map2/unoptimized4.json",
+             "unoptimized": "pre_compute_data/map2/optimized4.json",
              "seed": 42,
              "optimized_wait_times":92.450,
-             "unoptimized_wait_times":105.059
+             "unoptimized_wait_times":105.059,
+             "efficiency":12.23
              },
             {"name": "City 3",
              "image": r"pre_compute_data/map3/thumb.png",
              "optimized": "pre_compute_data/map3/optimized0.json",
-             "unoptimized": "pre_compute_data/map3/unoptimized2.json",
+             "unoptimized": "pre_compute_data/map3/optimized2.json",
              "optimized_wait_times":87.383,
              "unoptimized_wait_times":98.356,
+             "efficiency":11.22,
              "seed":39}
         ]
 
@@ -262,6 +266,11 @@ class SettingsWindow(ctk.CTkFrame):
                           fg_color="#e67e22", hover_color="#f39c12",
                           command=lambda c=city: run_pygame_animation(master.city_graphs[c["name"]], c["unoptimized"],seed =  c["seed"], average_wait_time= c["unoptimized_wait_times"])
                           ).pack(pady=5, ipadx=10, ipady=10)
+            ctk.CTkLabel(city_frame, 
+                         text=f"Efficiency: {city['efficiency']}%",
+                         font=("Segoe UI", 14, "italic"),text_color="#262027").pack(pady=(5,0))
+            
+            
 
         # Back button
         ctk.CTkButton(self, text="⬅ Back to Home",
@@ -276,4 +285,3 @@ class SettingsWindow(ctk.CTkFrame):
 if __name__ == "__main__":
     app = App()
     app.mainloop()
-
