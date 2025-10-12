@@ -97,9 +97,9 @@ class MainWindow(ctk.CTkFrame):
         self.bg_canvas = ctk.CTkCanvas(self, width=1000, height=700, highlightthickness=0)
         self.bg_canvas.pack(fill="both", expand=True)
         self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="",
-                                        fill="#a8edea")  # base color
+                                        fill="#04364A")  # base color
         self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="",
-                                        fill="#fed6e3")  # bottom gradient
+                                        fill="#18122B")  # bottom gradient
 
         # Foreground card
         self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=5)
@@ -129,8 +129,8 @@ class MainWindow(ctk.CTkFrame):
                                         font=("Segoe UI", 18, "bold"),
                                         height=80, width=250,
                                         corner_radius=15,
-                                        fg_color="#27ae60",
-                                        hover_color="#2ecc71",
+                                        fg_color="#00BFA6",
+                                        hover_color="#00BFA6",
                                         command=self.launch_main_py)
         self.map_button.grid(row=0, column=0, padx=30)
 
@@ -140,16 +140,16 @@ class MainWindow(ctk.CTkFrame):
                                             font=("Segoe UI", 18, "bold"),
                                             height=80, width=250,
                                             corner_radius=15,
-                                            fg_color="#2980b9",
-                                            hover_color="#3498db",
+                                            fg_color="#0077B6",
+                                            hover_color="#0077B6",
                                             command=lambda: master.switch_frame(SettingsWindow))
         self.gallery_button.grid(row=0, column=1, padx=30)
 
         # Exit button (bottom)
         ctk.CTkButton(self.fg_frame,
                       text="Exit",
-                      fg_color="#c0392b",
-                      hover_color="#e74c3c",
+                      fg_color="#E63946",
+                      hover_color="#E63946",
                       font=("Segoe UI", 14, "bold"),
                       corner_radius=10,
                       command=master.destroy).pack(side="bottom", pady=25)
@@ -190,11 +190,13 @@ class SettingsWindow(ctk.CTkFrame):
         # Background gradient (match MainWindow)
         self.bg_canvas = ctk.CTkCanvas(self, width=1000, height=700, highlightthickness=0)
         self.bg_canvas.pack(fill="both", expand=True)
-        self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="", fill="#a8edea")
-        self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="", fill="#fed6e3")
+        self.bg_canvas.create_rectangle(0, 0, 2000, 550, outline="", fill="#04364A")
+        self.bg_canvas.create_rectangle(0, 550, 2000, 2000, outline="", fill="#18122B")
 
         # Foreground card (white, centered)
-        self.fg_frame = ctk.CTkFrame(self, fg_color="white", corner_radius=25)
+        self.fg_frame = ctk.CTkFrame(self, fg_color="white")
+
+
         self.fg_frame.place(relx=0.5, rely=0.5, anchor="center", relwidth=0.8, relheight=0.8)
 
         # Title
@@ -218,8 +220,8 @@ class SettingsWindow(ctk.CTkFrame):
              "seed":43},
             {"name": "City 2",
              "image": r"pre_compute_data/map2/thumb.png",
-             "optimized": "pre_compute_data/map2/optimized3.json",
-             "unoptimized": "pre_compute_data/map2/optimized4.json",
+             "optimized": "pre_compute_data/map2/optimized2.json",
+             "unoptimized": "pre_compute_data/map2/unoptimized2.json",
              "seed": 42,
              "optimized_wait_times":92.450,
              "unoptimized_wait_times":105.059,
@@ -227,8 +229,8 @@ class SettingsWindow(ctk.CTkFrame):
              },
             {"name": "City 3",
              "image": r"pre_compute_data/map3/thumb.png",
-             "optimized": "pre_compute_data/map3/optimized0.json",
-             "unoptimized": "pre_compute_data/map3/optimized2.json",
+             "optimized": "pre_compute_data/map3/optimized2.json",
+             "unoptimized": "pre_compute_data/map3/unoptimized2.json",
              "optimized_wait_times":87.383,
              "unoptimized_wait_times":98.356,
              "efficiency":11.22,
