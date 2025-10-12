@@ -19,6 +19,8 @@ Pygame
 
 Syntax Error - Team Raw Ingredients
 
+Please run custom_tinker.py to start the program
+
 Problem Statement:
 Modern day dense city road networks are a cause of lot of traffic jams as well as unnecessary delays. Some of the sources of the traffic may be irreducible but we explore the idea of optimization of traffic lane priorities at intersections to see its effect on traffic. 
 
